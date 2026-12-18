@@ -34,7 +34,10 @@ const isPortraitSet = computed(
         <span>{{ project.year }}</span>
       </p>
 
-      <h3 class="title">{{ project.title }}</h3>
+      <h3 class="title">
+        <RouterLink v-if="project.casePath" :to="project.casePath">{{ project.title }}</RouterLink>
+        <template v-else>{{ project.title }}</template>
+      </h3>
 
       <ul class="tags">
         <li v-for="tag in project.tags" :key="tag" class="tag">{{ tag }}</li>
@@ -54,7 +57,9 @@ const isPortraitSet = computed(
       </dl>
 
       <p v-if="project.casePath" class="links">
-        <RouterLink class="action-pill" :to="project.casePath">View case study →</RouterLink>
+        <RouterLink class="action-pill" :to="project.casePath"
+          :aria-label="'View ' + project.title + ' case study'">View case study →</RouterLink>
+        <a v-if="project.demoPath" class="action-pill" :href="project.demoPath">Play demo ↗</a>
       </p>
       <p v-else-if="project.links.length" class="links">
         <a
@@ -114,6 +119,10 @@ const isPortraitSet = computed(
 .title {
   font-size: var(--text-lg);
   margin-top: var(--space-2);
+}
+
+.title a:hover {
+  color: var(--accent);
 }
 
 .tags {

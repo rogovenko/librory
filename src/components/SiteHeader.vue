@@ -21,7 +21,7 @@ onUnmounted(() => {
 <template>
   <header class="header" :class="{ 'header-scrolled': scrolled }">
     <div class="header-inner container">
-      <a href="/#top" class="brand">{{ profile.name }}</a>
+      <a href="/#top" class="brand">{{ profile.brand }}</a>
 
       <nav class="nav" aria-label="Sections">
         <a href="/#work">Work</a>

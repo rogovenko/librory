@@ -10,7 +10,9 @@ export interface ProfileFact {
 
 export interface Profile {
   name: string
+  brand: string
   role: string
+  city: string
   location: string
   available: boolean
   availabilityNote: string
@@ -22,25 +24,31 @@ export interface Profile {
   links: ProfileLink[]
 }
 
+export const focus = ['Unity', 'JavaScript', 'WebGL', 'Multiplayer', 'Backend']
+const city = 'Bangkok'
+
 export const profile: Profile = {
-  name: 'Librory',
-  role: 'Game developer',
-  location: 'Bangkok · Remote',
+  name: 'Ilia Rogovenko',
+  brand: 'Librory',
+  role: 'Full-Stack Game Developer',
+  city,
+  location: `${city} (UTC+7) · Remote`,
   available: true,
   availabilityNote: 'Open to new projects',
   intro:
-    'Full-stack game developer focused on Unity and JavaScript. I ship complete products — gameplay, UI, networking, backend and the parts that keep them online.',
+    'I build games for mobile, web and desktop with Unity and JavaScript. I take projects from prototype to launch, working on gameplay, UI, multiplayer and backend systems.',
   about: [
-    'I have five-plus years in game development and have contributed to more than ten shipped titles across web, mobile and desktop. Most of my recent work sits in Unity, WebGL and Telegram Mini Apps — covering everything from the client to payments, leaderboards and deployment.',
-    'Beyond the code I care about game marketing and product validation — content, acquisition experiments, and testing ideas early. I like rapid prototypes that turn into playable products fast, then finishing what we start: shipping on time, working through the hard parts, and delivering something that holds up once it’s live.',
+    'I’ve been making games for over five years, both solo and on teams. I was the only developer on Gold Factory Manager, a Unity management sim. On Sidus Heroes: Nidum, I worked with the art team to bring a 3D arena battler to the browser.',
+    'I like starting with one playable mechanic. In Versatile Hero, rotating a single tile can open a path to treasure or lead you into a fight. That prototype convinced the client to fund the demo.',
+    'I also build backends for games and Telegram Mini Apps. For Asterally, I wrote the server code for the shop and leaderboard. Players competed for cash prizes, so I built anti-cheat checks into the leaderboard.',
   ],
   facts: [
     {
       label: 'Focus',
-      value: 'Unity · Web · Mobile · Multiplayer · Backend',
+      value: focus.join(' · '),
     },
     { label: 'Shipped', value: '10+ titles across web, mobile and desktop' },
-    { label: 'Based in', value: 'Thailand, Bangkok · ICT (UTC+7) · Remote' },
+    { label: 'Based in', value: `Thailand, ${city} · ICT (UTC+7) · Remote` },
   ],
   notes: [
     'Spent ten years working as a librarian and love sci-fi',

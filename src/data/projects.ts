@@ -19,28 +19,50 @@ export interface Project {
   video?: string
   videoPoster?: ProjectImage
   casePath?: string
+  demoPath?: string
   title: string
   year: string
   role: string
   platforms: string
+  details?: {
+    genre: string
+    type: string
+    engine: string
+    tech: string[]
+  }
   tags: string[]
   description: string
   images: ProjectImage[]
   links: ProjectLink[]
 }
 
+export const casePaths = {
+  duneloom: '/duneloom/',
+  versatileHero: '/versatile-hero/',
+  rubyHole: '/ruby-hole/',
+}
+
+export const versatileHeroGenre = '3D Turn-Based RPG'
+
 export const projects: Project[] = [
   {
     slug: 'deep-sand-maze',
     video: '/duneloom/film.mp4',
-    casePath: '/duneloom',
+    casePath: casePaths.duneloom,
+    demoPath: '/duneloom/play/index.html',
     title: 'Duneloom Puzzle',
     year: '2026',
-    role: 'Lead Developer, Original Concept',
+    role: 'Lead Unity Developer, Original Concept',
     platforms: 'iOS, Android',
-    tags: ['Unity', 'Puzzle', 'Mobile', 'Wave Function Collapse'],
+    details: {
+      genre: '3D Puzzle',
+      type: 'Published mobile game',
+      engine: 'Unity 6.3',
+      tech: ['C#', 'UGS', 'WebGL'],
+    },
+    tags: ['Unity', '3D Puzzle', 'Mobile', 'UGS Analytics'],
     description:
-      "A puzzle game inspired by the board game Labyrinth and Arabic mythology and culture: the player slides maze tiles to open a path for the hero through the labyrinth. We built the entire game in Unity. I came up with the concept and wrote nearly all of the code, from the first prototype to the shipped game — art and 3D were handled by other artists on the team. The hardest parts were using Wave Function Collapse to assemble the visuals for each puzzle layout and building waypoint navigation for the hero and enemies.",
+      'Slide maze tiles to guide a hero past guards and traps. I took the idea from prototype to mobile release with No Mirage in three months. I built the navigation and analytics systems and raised frame rates on the target devices from 12 to 30 FPS.',
     images: [
       {
         src: '/projects/sand/maze1.webp',
@@ -81,6 +103,10 @@ export const projects: Project[] = [
     ],
     links: [
       {
+        label: 'App Store (TH)',
+        href: 'https://apps.apple.com/th/app/duneloom-puzzle/id6789115417',
+      },
+      {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.nomirage.deepsand',
       },
@@ -95,14 +121,21 @@ export const projects: Project[] = [
       width: 1280,
       height: 720,
     },
-    casePath: '/versatile-hero',
+    casePath: casePaths.versatileHero,
+    demoPath: '/versatile-hero/play/index.html',
     title: 'Versatile Hero',
     year: '2026',
-    role: 'Solo Developer, Game Design',
-    platforms: 'Android, Web',
-    tags: ['Unity', 'Adventure', 'Mobile', 'Game Design'],
+    role: 'Solo Unity Developer, Game Designer',
+    platforms: 'Android, WebGL',
+    details: {
+      genre: versatileHeroGenre,
+      type: 'Client-funded demo',
+      engine: 'Unity 6.3',
+      tech: ['C#', 'Blender', 'UGS'],
+    },
+    tags: ['Unity', '3D', 'Turn-Based RPG', 'Roguelike', 'Game Design', 'Android', 'WebGL'],
     description:
-      'A fantasy adventure with turn-based combat on an island you build tile by tile. The design challenge was making each tile matter: turn a piece one way to reach a treasure chest, or another to take on a quest or face an enemy. You explore three biomes and collect gear for the final boss. I pitched the playable prototype to the client, who funded the demo. Over three months, I designed the systems and levels, wrote the Unity code, and created the 3D models. A freelance designer used my wireframes to create the final UI.',
+      'In this 3D turn-based RPG, you build an island tile by tile and choose your battles before your knight runs out of stamina. My prototype convinced the client to fund a demo. In three months, I wrote the Unity code, built level design tools and made the 3D models.',
     images: [
       'The hero explores a clearing between autumn forest tiles',
       'The hero faces the Goblin Chief in turn-based combat',
@@ -268,15 +301,15 @@ export const projects: Project[] = [
   },
   {
     slug: 'ruby-hole',
-    casePath: '/ruby-hole',
+    casePath: casePaths.rubyHole,
     video: '/ruby-hole/film.mp4',
     title: 'Ruby Hole',
     year: '2025',
-    role: 'Game Developer',
-    platforms: 'Itch.io',
-    tags: ['JavaScript', 'Phaser', 'Puzzle', 'Gamejam'],
+    role: 'Gameplay Programmer',
+    platforms: 'Web',
+    tags: ['Phaser', 'TypeScript', 'HTML5', 'Puzzle', 'Game Jam'],
     description:
-      'We made Ruby Hole in three days for Ludum Dare 57. You lay tunnel tiles to help two dwarves reach buried rubies, a mechanic inspired by Carcassonne. I programmed the game in Phaser.',
+      'Our team built this browser puzzle in three days for Ludum Dare 57. Players spend tiles to dig toward rubies and earn more by sealing mushroom caves. I used Phaser and TypeScript to program tile placement, cave rewards and dialogue.',
     images: [
       { src: '/ruby-hole/1.webp', alt: 'Two dwarves above a branching mine with mushroom caves', width: 1438, height: 1080 },
       { src: '/ruby-hole/2.webp', alt: 'A dwarf holding a torch talks to his mining partner', width: 1440, height: 1079 },
@@ -287,3 +320,5 @@ export const projects: Project[] = [
     links: [{ label: 'Play on itch.io', href: 'https://epiclogo.itch.io/ruby-hole' }],
   },
 ]
+
+export const duneloom = projects.find(project => project.slug === 'deep-sand-maze')!

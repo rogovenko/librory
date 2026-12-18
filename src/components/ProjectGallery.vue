@@ -174,8 +174,15 @@ function onStageKeydown(event: KeyboardEvent) {
 
   .nav {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     padding-block-start: var(--space-1);
+  }
+}
+
+@media (max-width: 22rem) {
+  .nav {
+    gap: var(--space-1);
   }
 }
 </style>
