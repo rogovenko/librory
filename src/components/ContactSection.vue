@@ -6,7 +6,7 @@ import { profile } from '@/data/profile'
 <template>
   <section id="contact" class="section">
     <div class="container">
-      <SectionHeading index="03" title="Contact" />
+      <SectionHeading index="04" title="Contact" />
 
       <p v-reveal class="prose">
         The quickest way to reach me is email — I usually reply within a day or two.

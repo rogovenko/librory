@@ -7,7 +7,7 @@ import { profile } from '@/data/profile'
 <template>
   <section id="about" class="section">
     <div class="container">
-      <SectionHeading index="02" title="About" />
+      <SectionHeading index="03" title="About" />
 
       <div v-reveal class="about-text">
         <p v-for="paragraph in profile.about" :key="paragraph" class="prose">

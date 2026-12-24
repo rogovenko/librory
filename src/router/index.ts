@@ -1,13 +1,15 @@
 import { createRouter, type RouterHistory } from 'vue-router'
 import { profile } from '../data/profile'
+import { gamesAreTheNewBooks } from '../data/blog'
 import { casePaths, versatileHeroGenre } from '../data/projects'
 import HomeView from '../views/HomeView.vue'
 import DuneloomView from '../views/DuneloomView.vue'
 import VersatileHeroView from '../views/VersatileHeroView.vue'
 import RubyHoleView from '../views/RubyHoleView.vue'
+import GamesAreTheNewBooksView from '../views/blog/GamesAreTheNewBooksView.vue'
 
 // Keep the routes, static HTML and sitemap in sync. Eager imports also put
-// every case's styles in the initial CSS, even with JavaScript disabled.
+// every page's styles in the initial CSS, even with JavaScript disabled.
 export const pages = [
   {
     path: '/',
@@ -16,6 +18,15 @@ export const pages = [
     description: `${profile.name} is a freelance game developer based in ${profile.city}. He builds mobile, web and desktop games with Unity and JavaScript, from prototype to launch.`,
     image: '/versatile-hero/poster.webp',
     imageAlt: 'The knight in Versatile Hero looks out over the sea at sunset.',
+  },
+  {
+    path: gamesAreTheNewBooks.path,
+    component: GamesAreTheNewBooksView,
+    title: `${gamesAreTheNewBooks.title} | ${profile.name}`,
+    description: gamesAreTheNewBooks.description,
+    image: gamesAreTheNewBooks.cover.src,
+    imageAlt: gamesAreTheNewBooks.cover.alt,
+    post: gamesAreTheNewBooks,
   },
   {
     path: casePaths.duneloom,
@@ -47,9 +58,11 @@ export function createPortfolioRouter(history: RouterHistory) {
   return createRouter({
     history,
     routes: pages.map(({ path, component }) => ({ path, component, alias: path + 'index.html' })),
-    scrollBehavior(to) {
-      if (to.hash) return { el: to.hash, behavior: 'smooth' }
-      return { top: 0 }
+    scrollBehavior(to, from, savedPosition) {
+      // Don't animate through the entire article from the previous page's scroll position.
+      if (savedPosition) return { ...savedPosition, behavior: 'instant' }
+      if (to.hash) return { el: to.hash, behavior: to.path === from.path ? 'smooth' : 'instant' }
+      return { top: 0, behavior: 'instant' }
     },
   })
 }

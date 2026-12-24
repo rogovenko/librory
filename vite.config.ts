@@ -4,14 +4,17 @@ import { defineConfig, type Connect } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { casePaths } from './src/data/projects'
+import { gamesAreTheNewBooks } from './src/data/blog'
+
+const pagePaths = [...Object.values(casePaths), gamesAreTheNewBooks.path]
 
 // Dev uses the Vue entry point. Preview serves the corresponding static file.
 // Do not fall back to the homepage for missing resources or unknown paths.
-function casePages(preview: boolean): Connect.NextHandleFunction {
+function portfolioPages(preview: boolean): Connect.NextHandleFunction {
   return (req, _res, next) => {
     const url = req.url ?? '/'
     const pathname = url.split('?')[0]
-    const path = Object.values(casePaths).find(
+    const path = pagePaths.find(
       (dir) => pathname === dir || pathname === dir.slice(0, -1) || pathname === dir + 'index.html',
     )
     if (path) {
@@ -29,10 +32,10 @@ export default defineConfig(({ isSsrBuild }) => ({
     {
       name: 'portfolio-pages',
       configureServer(server) {
-        server.middlewares.use(casePages(false))
+        server.middlewares.use(portfolioPages(false))
       },
       configurePreviewServer(server) {
-        server.middlewares.use(casePages(true))
+        server.middlewares.use(portfolioPages(true))
       },
     },
     vue(),

@@ -27,7 +27,8 @@ function readSchema(html, path) {
 try {
   const sitemap = await read('/sitemap.xml')
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
-  const paths = ['/', '/duneloom/', '/versatile-hero/', '/ruby-hole/']
+  const essay = '/blog/games-are-the-new-books/'
+  const paths = ['/', '/duneloom/', '/versatile-hero/', '/ruby-hole/', essay]
   assert.deepEqual(locations.sort(), paths.map((path) => origin + path).sort())
   const robots = await read('/robots.txt')
   assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'))
@@ -48,7 +49,14 @@ try {
   for (const url of person.sameAs) assert.ok(home.includes('href="' + url + '"'), url)
 
   const games = profile.mentions
-  assert.equal(games.length, home.match(/<article\b/g)?.length)
+  const work = home.match(/<section\b[^>]*id="work"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+  assert.equal(games.length, work?.match(/<article\b/g)?.length)
+  assert.ok(home.includes('href="/#blog"'))
+  const blog = home.match(/<section\b[^>]*id="blog"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+  assert.ok(blog && blog.includes('Games Are the New Books'))
+  assert.equal(blog.match(/<article\b/g)?.length, 1)
+  assert.ok(blog.includes(`href="${essay}"`))
+  assert.ok(!blog.includes('target="_blank"'))
   assert.equal(new Set(games.map((game) => game['@id'])).size, games.length)
   for (const game of games) {
     assert.equal(game['@type'], 'VideoGame')
@@ -75,8 +83,33 @@ try {
     if (path !== '/') {
       assert.equal(await read(path.slice(0, -1)), html)
       const article = readSchema(html, path)
-      assert.equal(article['@type'], 'Article')
       assert.deepEqual(article.author, person)
+      if (path === essay) {
+        assert.equal(article['@type'], 'BlogPosting')
+        assert.equal(article.inLanguage, 'en')
+        assert.equal(article.headline, 'Games Are the New Books')
+        assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/)
+        const cover = new URL(article.image)
+        assert.equal(cover.origin, origin)
+        assert.equal(
+          (await fetch(new URL(cover.pathname, local))).headers.get('content-type'),
+          'image/webp',
+        )
+        for (const markup of [blog, html]) {
+          assert.ok(markup.includes(`datetime="${article.datePublished}"`))
+          assert.ok(markup.includes(`src="${cover.pathname}"`))
+        }
+        assert.ok(html.includes(`property="og:image" content="${article.image}"`))
+        assert.match(
+          html,
+          /Years ago, when I was a librarian[\s\S]+1% Plowed[\s\S]+I’m a librarian\./,
+        )
+        assert.match(html, /<footer\b[\s\S]+Ilia Rogovenko[\s\S]+mailto:hello@librory.org/)
+        for (const url of person.sameAs) assert.ok(html.includes(`href="${url}"`))
+        assert.equal(await read(path + 'index.html'), html)
+        continue
+      }
+      assert.equal(article['@type'], 'Article')
       assert.deepEqual(
         article.about,
         games.find((game) => game.url === article.url),
@@ -90,7 +123,9 @@ try {
           assert.match(description, /3D turn-based RPG/i)
           assert.ok(article.about.keywords.includes('Turn-Based RPG'))
         }
-        const facts = html.match(/<dl\b[^>]*aria-label="Project details"[^>]*>([\s\S]*?)<\/dl>/)?.[1]
+        const facts = html.match(
+          /<dl\b[^>]*aria-label="Project details"[^>]*>([\s\S]*?)<\/dl>/,
+        )?.[1]
         assert.ok(facts)
         const labels = [...facts.matchAll(/<dt\b[^>]*>([^<]+)<\/dt>/g)].map((match) => match[1])
         assert.deepEqual(labels, ['Role', 'Genre', 'Type', 'Platforms', 'Engine', 'Tech'])

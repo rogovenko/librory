@@ -25,6 +25,7 @@ onUnmounted(() => {
 
       <nav class="nav" aria-label="Sections">
         <a href="/#work">Work</a>
+        <a href="/#blog">Blog</a>
         <a href="/#about">About</a>
         <a href="/#contact">Contact</a>
       </nav>
@@ -84,6 +85,17 @@ onUnmounted(() => {
 @media (max-width: 30rem) {
   .nav a {
     padding-inline: var(--space-2);
+  }
+}
+
+@media (max-width: 23rem) {
+  .header-inner {
+    gap: var(--space-2);
+    padding-inline: var(--space-4);
+  }
+
+  .nav a {
+    padding-inline: var(--space-1);
   }
 }
 </style>

@@ -49,6 +49,17 @@ export function structuredData(page: (typeof pages)[number], canonical: string) 
     return { ...common, '@type': 'ProfilePage', mainEntity: person, mentions: projects.map(game) }
   }
 
+  if (page.post) {
+    return {
+      ...common,
+      '@type': 'BlogPosting',
+      headline: page.post.title,
+      datePublished: page.post.published,
+      image: new URL(page.image, home).href,
+      author: person,
+    }
+  }
+
   const project = projects.find((project) => project.casePath === page.path)
   if (!project) throw new Error('Missing project for ' + page.path)
   return {
